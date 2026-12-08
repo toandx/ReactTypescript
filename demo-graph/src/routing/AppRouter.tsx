@@ -8,6 +8,7 @@ import Login from "../pages/login/Login";
 import Random from "../pages/random/Random";
 import LuckyWheelPage from "../pages/random/LuckyWheelPage";
 import DuckRacePage from "../pages/duckRace/DuckRacePage";
+import NotePage from "../pages/note/NotePage";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import { UserContext } from "../context/UserContext";
 import { useState } from "react";
@@ -25,6 +26,7 @@ function AppRouter() {
             <Route path='/login' element={<Login/>}/>
             <Route path='/random' element={<LuckyWheelPage/>}/>
             <Route path='/race' element={<DuckRacePage/>}/>
+            <Route path='/note' element={<NotePage/>}/>
           </Route>
         </Routes>
       </BrowserRouter>

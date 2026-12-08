@@ -23,7 +23,10 @@ const COLORS = [
   "#e74c3c", "#f39c12", "#f1c40f", "#2ecc71", "#1abc9c",
   "#3498db", "#9b59b6", "#e84393", "#16a085", "#d35400",
 ];
-const SPIN_MS = 6000;
+const SPIN_MS = 8500; // total spin time (< 10s)
+const SPIN_TURNS = 4; // fewer turns => slower, readable peak speed
+// ease-in-out: gentle ramp-up (inertia), long smooth coast-down
+const SPIN_EASING = "cubic-bezier(0.4, 0, 0.12, 1)";
 const R = 200; // wheel radius in viewBox units
 
 const polar = (angleDeg: number, r: number) => {
@@ -32,7 +35,7 @@ const polar = (angleDeg: number, r: number) => {
 };
 
 const LuckyWheelPage = () => {
-  const [text, setText] = useState("Pizza\nSushi\nBurger\nPasta\nSalad\nTacos");
+  const [text, setText] = useState("Cơm\nPhở\nBún hải sản\nBún bò\nPizza");
   const [rotation, setRotation] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [winner, setWinner] = useState<string | null>(null);
@@ -54,7 +57,7 @@ const LuckyWheelPage = () => {
     // land `target` degrees (wheel coordinates) under the top pointer
     const current = rotationRef.current;
     const base = current - (current % 360);
-    const next = base + 360 * 8 + (360 - target);
+    const next = base + 360 * SPIN_TURNS + (360 - target);
     rotationRef.current = next;
     setRotation(next);
     window.setTimeout(() => {
@@ -82,7 +85,7 @@ const LuckyWheelPage = () => {
                 style={{
                   transform: `rotate(${rotation}deg)`,
                   transition: spinning
-                    ? `transform ${SPIN_MS}ms cubic-bezier(0.05, 0.75, 0.1, 1)`
+                    ? `transform ${SPIN_MS}ms ${SPIN_EASING}`
                     : "none",
                 }}
               >

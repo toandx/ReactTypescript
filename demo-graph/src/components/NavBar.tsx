@@ -18,6 +18,11 @@ const NavBar = () => {
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="me-auto">
             <Nav.Link href="/">Home</Nav.Link>
+            <NavDropdown title="Tool">
+              <NavDropdown.Item href="/note">
+                Note
+              </NavDropdown.Item>
+            </NavDropdown>
             <NavDropdown title="Demo">
               <NavDropdown.Item href="/d3">
                 D3
